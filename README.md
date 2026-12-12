@@ -82,6 +82,12 @@ for why the kernel version is a load-bearing choice, how to supply a symbol the
 vendor platform layer would have provided without patching the driver, and why
 the dummy GPU model's default silently tests a different architecture.
 
+Independent of all of that, `harness/rwin/` is a standalone module that
+measures the width of a kernel race window on your own hardware with no device
+of any kind, carrying a negative control, a positive control, and a measurement
+of the instrument's own overhead -- which on a 4-vCPU guest turns out to be
+435x the window it is supposed to be measuring.
+
 No exploit code is included, and `harness/README.md` says plainly why.
 
 ## Method

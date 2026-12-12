@@ -140,6 +140,30 @@ script that another platform then cannot run. Build such characters
 programmatically, and assert on the byte count in the delivered file, not on
 the string you intended to send.
 
+## Designing a positive you cannot fake
+
+Rules 6 and 10 say to attribute by value and to plant a positive. In practice
+that means the result has to be unforgeable by the instrument, and the way to
+get there is a per-run secret.
+
+Generate a fresh secret at the start of every run -- an address, a nonce, a
+value no previous run could have produced -- and have the mechanism under test
+be the only thing that can transport it to where the observer reads. A positive
+then counts only when the observed value equals *this* run's secret. A stale
+buffer, a reused page, a leftover log or a bug in the observer can all produce
+a non-zero reading; none of them can produce today's secret.
+
+Pair it with a matched negative: the identical run with the one step that arms
+the mechanism removed, and nothing else changed. The arming step is the only
+difference, so a positive in the armed arm and a sentinel value in every
+control arm is an attribution, not a correlation. Report the counts from both
+arms every time, never the armed arm alone.
+
+Applied to a memory-disclosure question this becomes: write a per-run secret
+into the target page, and require the reader to produce that exact value. "The
+reader saw non-zero bytes" is not a result. "The reader saw the 8 bytes this
+run generated, and the eight control runs saw the sentinel" is.
+
 ## Two techniques worth keeping
 
 **Get struct offsets out of the compiler, not the debugger.**

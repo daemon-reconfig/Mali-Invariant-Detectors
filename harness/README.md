@@ -18,6 +18,7 @@ would load.
 | `linux-6.1-kasan.config` | the guest kernel config |
 | `virt-mali.dtb` | device tree with a Mali node, for `qemu-system-aarch64 -M virt` |
 | `stubinc/` | the four headers the vendor tree includes unconditionally and this platform does not have |
+| `rwin/` | a standalone module that measures the width of a race window on your own hardware, with no device at all |
 
 ## The kernel version is a load-bearing choice, twice over
 
@@ -114,6 +115,19 @@ export STUB=/path/to/stubinc
 
 Boot with `-M virt`, the supplied DTB, and `no_mali_gpu=tTIx` on the kernel
 command line. The guest needs the helper module loaded before `mali_kbase`.
+
+## rwin: measuring a race window with no device
+
+`rwin/` is independent of everything above -- it needs no vendor driver, no
+device tree and no GPU, only a kernel to build against. It reproduces a lock
+shape that recurs in real drivers (mutators under a mutex, two racing paths
+holding only a read lock on an enclosing rwsem) and measures how wide the
+resulting window is, with both a negative and a positive control, and with the
+instrument's own overhead measured rather than assumed.
+
+On a 4-vCPU QEMU guest the window is at most 5 ns and crossings run at 14 per
+million -- and turning on the obvious way to measure it reports 1742 ns and
+raises the apparent rate 224-fold. See `rwin/README.md`.
 
 ## What is deliberately not here
 
