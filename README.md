@@ -109,6 +109,13 @@ The fixture gate in this repo is rule 10 made mechanical.
 - Tuned on `kbase` and mainline DRM idiom. On a tree with different conventions,
   run `--profile` first and expect to recalibrate.
 
+## Attribution
+
+Claude (Anthropic) was used throughout as a drafting and tooling assistant, including on
+code in this repository. The kernel-version analysis, the harness design, the experiment
+designs, and every failure documented in `docs/METHOD.md` are my own, those twenty rules
+are twenty of my own mistakes.
+
 ## Licence
 
 MIT, see `LICENSE`. All Python here is original work. The fixtures in
